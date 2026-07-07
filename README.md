@@ -1,6 +1,6 @@
 # 🤖 Autonomous Document Agent
 
-An AI-powered autonomous agent built using **FastAPI** and **Google Gemini** that can understand natural language requests, create its own execution plan (TODO list), generate professional business documents, perform self-review, and export the final output as a Microsoft Word (`.docx`) file.
+An AI-powered autonomous agent built using **FastAPI**, **Google Gemini**, and **Streamlit** that can understand natural language requests, autonomously create an execution plan (TODO list), generate professional business documents, review its own output, and export the final document as a Microsoft Word (`.docx`) file.
 
 ---
 
@@ -10,11 +10,12 @@ An AI-powered autonomous agent built using **FastAPI** and **Google Gemini** tha
 - ✅ Autonomous task planning
 - ✅ Dynamic TODO generation
 - ✅ Assumption generation for incomplete requirements
-- ✅ Professional document generation
+- ✅ Professional business document generation
 - ✅ DOCX export support
 - ✅ Reflection / Self-check mechanism
 - ✅ Error handling and recovery
-- ✅ REST API using FastAPI
+- ✅ FastAPI REST API
+- ✅ Streamlit Web UI
 - ✅ Gemini LLM integration
 
 ---
@@ -22,7 +23,7 @@ An AI-powered autonomous agent built using **FastAPI** and **Google Gemini** tha
 # 🏗️ Architecture
 
 ```text
-Client Request
+Streamlit UI
       ↓
 FastAPI API (/agent)
       ↓
@@ -36,7 +37,7 @@ Reflection Agent
       ↓
 DOCX Generator
       ↓
-API Response
+API Response + Downloadable Document
 ```
 
 ---
@@ -80,9 +81,10 @@ autonomous-document-agent/
 │
 ├── generated_docs/
 ├── tests/
-├── .env
-├── requirements.txt
+├── streamlit_app.py
 ├── run.py
+├── requirements.txt
+├── .env
 └── README.md
 ```
 
@@ -130,18 +132,18 @@ pip install -r requirements.txt
 Create a `.env` file.
 
 ```env
-GEMINI_API_KEY=your_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
 ---
 
-# ▶️ Running the Project
+# ▶️ Running the FastAPI Server
 
 ```bash
 python run.py
 ```
 
-Server:
+FastAPI Server:
 
 ```text
 http://127.0.0.1:8000
@@ -151,6 +153,20 @@ Swagger Documentation:
 
 ```text
 http://127.0.0.1:8000/docs
+```
+
+---
+
+# 🖥️ Running Streamlit UI
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Streamlit URL:
+
+```text
+http://localhost:8501
 ```
 
 ---
@@ -204,7 +220,7 @@ http://127.0.0.1:8000/docs
 
 ```json
 {
-  "request": "Prepare a business report for launching an online education platform in India. Budget and target audience are not specified."
+  "request": "Create a product specification document for a food delivery app for college students. Budget is limited and some requirements are missing, make reasonable assumptions."
 }
 ```
 
@@ -219,9 +235,9 @@ After generating the document, the agent performs a self-review step to:
 - Detect missing sections
 - Identify inconsistencies
 - Suggest improvements
-- Improve final document quality
+- Improve overall document quality
 
-This makes the system more reliable and demonstrates autonomous reasoning.
+This demonstrates autonomous reasoning and improves reliability.
 
 ---
 
@@ -229,11 +245,13 @@ This makes the system more reliable and demonstrates autonomous reasoning.
 
 - Python 3.12
 - FastAPI
+- Streamlit
 - Google Gemini API
 - Python-Docx
 - Uvicorn
 - Pydantic
 - Python-Dotenv
+- Requests
 
 ---
 
@@ -244,9 +262,9 @@ This makes the system more reliable and demonstrates autonomous reasoning.
 - RAG integration
 - Database persistence
 - Tool calling
-- Vector database support
 - PDF export
-- Authentication and user management
+- Authentication & user management
+- Vector database support
 
 ---
 
@@ -257,6 +275,8 @@ This makes the system more reliable and demonstrates autonomous reasoning.
 - Python Backend Developer
 - FastAPI Developer
 - AI & Generative AI Enthusiast
+
+GitHub: https://github.com/your-username
 
 ---
 
