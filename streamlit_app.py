@@ -33,21 +33,21 @@ if st.button("Generate Document"):
 
         st.success("Document Generated Successfully!")
 
-        st.subheader("📋 Execution Plan")
+        st.subheader("Execution Plan")
 
         for task in data["plan"]:
             st.write(
-                f"✅ {task['task_name']}"
+                f"{task['task_name']}"
             )
             st.caption(
                 task["description"]
             )
 
         if "review" in data:
-            st.subheader("🧠 Reflection")
+            st.subheader("Reflection")
             st.write(data["review"])
 
-        st.subheader("📄 Generated File")
+        st.subheader("Generated File")
 
         file_path = data["document_path"]
 
